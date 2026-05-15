@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+  <title>姜美美教練｜溺水自救體驗課 報名系統</title>
+  <style>
+    :root {
+      --primary: #0369a1;
+      --primary-light: #0ea5e9;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: "PingFang TC", "Noto Sans TC", sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card);
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid white;
+    }
+    header { text-align: center; margin-bottom: 24px; }
+    .avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+      margin: 0 auto 15px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 32px; font-weight: bold;
+    }
+    h1 { font-size: 22px; color: var(--primary); margin: 0; }
+    .promo { background: rgba(3, 105, 161, 0.1); color: var(--primary); padding: 5px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; display: inline-block; margin-top: 8px; }
+
+    label { display: block; font-size: 14px; font-weight: 600; margin: 15px 0 6px; color: #475569; }
+    input, select, textarea {
+      width: 100%; padding: 12px; border: 1px solid var(--border);
+      border-radius: 12px; font-size: 16px; background: #f8fafc;
+      transition: 0.2s;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); background: white; box-shadow: 0 0 0 4px rgba(3, 105, 161, 0.1); }
+
+    .btn {
+      width: 100%; padding: 16px; background: var(--primary);
+      color: white; border: none; border-radius: 14px;
+      font-size: 18px; font-weight: bold; cursor: pointer;
+      margin-top: 25px; transition: 0.2s; box-shadow: 0 4px 15px rgba(3, 105, 161, 0.3);
+    }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; box-shadow: none; }
+
+    #resultArea {
+      display: none; margin-top: 25px; padding: 20px;
+      background: #f0fdf4; border-radius: 12px; border: 1px solid #bbf7d0;
+      animation: fadeIn 0.4s ease-out;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } }
+    
+    .status-msg { color: #15803d; font-weight: bold; text-align: center; margin-bottom: 15px; }
+    .copy-box {
+      background: white; border: 1px solid #d1fae5; padding: 15px;
+      font-size: 13px; color: #374151; white-space: pre-wrap; line-height: 1.6;
+      border-radius: 8px; margin-bottom: 12px; font-family: monospace;
+    }
+    
+    #hidden_iframe { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="avatar">姜</div>
+    <h1>姜美美 教練｜報名系統</h1>
+    <div class="promo">🌊 2026 夏季課程同步中</div>
+  </header>
+
+  <!-- 重要：action 已經更新為您截圖中的最新網址 -->
+  <form id="regForm" action="https://script.google.com/macros/s/AKfycbzt2pKW_JUScEgTd-e2-4soXQoVBXs6YHwTcr6oJSJNNgaVakGnQrhmxMGT6R_8jc89uw/exec" method="POST" target="hidden_iframe">
+    <label>學生姓名 *</label>
+    <input type="text" name="name" placeholder="請填寫姓名" required />
+
+    <label>手機號碼 *</label>
+    <input type="tel" name="phone" placeholder="09XX-XXX-XXX" required />
+
+    <label>聯繫平台 *</label>
+    <select name="contactType">
+      <option value="LINE">LINE</option>
+      <option value="微信">微信</option>
+      <option value="電話">電話</option>
+    </select>
+
+    <label>聯繫帳號 ID *</label>
+    <input type="text" name="contactId" placeholder="請輸入 ID" required />
+
+    <label>日期與時間 *</label>
+    <input type="datetime-local" name="dateTime" id="dateInput" required />
+
+    <label>上課地點 *</label>
+    <select name="location">
+      <option value="汐止戶外池">汐止戶外池</option>
+      <option value="松山運動中心">松山運動中心</option>
+      <option value="宜蘭龍目井游泳池">宜蘭龍目井游泳池</option>
+      <option value="南港運動中心">南港運動中心</option>
+      <option value="中和水藍天游泳池">中和水藍天游泳池</option>
+    </select>
+
+    <label>報名人數</label>
+    <input type="number" name="qty" id="qtyInput" value="1" min="1" max="8" />
+
+    <label>水性狀況</label>
+    <select name="exp">
+      <option value="恐水 (完全無經驗)">恐水 (完全無經驗)</option>
+      <option value="稍有經驗 (會換氣)">稍有經驗 (會換氣)</option>
+      <option value="進階 (敢於嘗試)">進階 (敢於嘗試)</option>
+    </select>
+
+    <label>備註 (健康狀況等)</label>
+    <textarea name="note" rows="2" placeholder="如有耳膜手術或極度怕水請說明..."></textarea>
+
+    <!-- 隱藏欄位：用於傳送給 code.gs 的 totalPrice 與 timestamp -->
+    <input type="hidden" name="totalPrice" id="hidden_price">
+    <input type="hidden" name="timestamp" id="hidden_time">
+
+    <button type="submit" class="btn" id="submitBtn">送出報名並同步試算表</button>
+  </form>
+
+  <div id="resultArea">
+    <div class="status-msg">✅ 報名資料已成功同步雲端</div>
+    <div id="copyTarget" class="copy-box"></div>
+    <button class="btn" style="background: #334155; margin-top:0;" onclick="copyInfo()">一鍵複製報名資訊</button>
+    <p style="font-size: 12px; color: #64748b; text-align: center; margin-top: 12px;">複製後請將資訊私訊教練確認</p>
+  </div>
+</div>
+
+<!-- 處理後台傳送的隱藏框架 -->
+<iframe name="hidden_iframe" id="hidden_iframe"></iframe>
+
+<script>
+  const form = document.getElementById('regForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const resultArea = document.getElementById('resultArea');
+  const copyTarget = document.getElementById('copyTarget');
+
+  // 自動計算總額
+  const updatePrice = () => {
+    const qty = document.getElementById('qtyInput').value || 1;
+    const price = (qty * 1500).toLocaleString();
+    document.getElementById('hidden_price').value = "NT$ " + price;
+  };
+  document.getElementById('qtyInput').oninput = updatePrice;
+
+  // 提交邏輯
+  form.onsubmit = function() {
+    const fd = new FormData(form);
+    const dateFormatted = fd.get('dateTime').replace('T', ' ');
+    const total = (fd.get('qty') * 1500).toLocaleString();
+    const now = new Date().toLocaleString('zh-TW', {timeZone: 'Asia/Taipei'});
+
+    // 填入隱藏傳輸欄位
+    document.getElementById('hidden_time').value = now;
+    document.getElementById('hidden_price').value = "NT$ " + total;
+
+    // 產生私訊文字
+    const msg = `【姜美美教練｜報名資訊單】
+--------------------------
+👤 姓名：${fd.get('name')}
+📞 手機：${fd.get('phone')}
+📱 ${fd.get('contactType')}：${fd.get('contactId')}
+📅 日期：${dateFormatted}
+📍 地點：${fd.get('location')}
+👥 人數：${fd.get('qty')} 位
+💰 費用：NT$ ${total}
+📝 水性：${fd.get('exp')}
+💡 備註：${fd.get('note') || '無'}
+--------------------------
+(資料已自動同步至試算表)`;
+
+    copyTarget.innerText = msg;
+    resultArea.style.display = 'block';
+    
+    // 視覺回饋
+    submitBtn.disabled = true;
+    submitBtn.innerText = "資料已傳送成功";
+    
+    // 捲動到結果區
+    setTimeout(() => {
+      resultArea.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+
+    return true; // 允許 form 通過 hidden_iframe 提交
+  };
+
+  function copyInfo() {
+    const text = copyTarget.innerText;
+    const el = document.createElement('textarea');
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+    alert('已複製報名資訊！');
+  }
+
+  // 初始化時間
+  window.onload = () => {
+    const now = new Date();
+    now.setDate(now.getDate() + 1);
+    now.setHours(10, 0, 0, 0);
+    document.getElementById('dateInput').value = now.toISOString().slice(0, 16);
+    updatePrice();
+  };
+</script>
+
+</body>
+</html>
